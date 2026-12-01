@@ -109,8 +109,6 @@ export function controlUiStableChunkName(id: string): string | undefined {
     case "ui/src/pages/chat/chat-view-notices-content.tsx":
     case "ui/src/pages/chat/chatgpt-usage-limit.tsx":
       return "chat-notices-runtime";
-    case "ui/src/pages/chat/components/chat-selection-annotation-rows.tsx":
-      return "chat-saved-annotations-runtime";
     case "ui/src/pages/chat/components/chat-transcript-search-content.tsx":
       return "chat-search-runtime";
     case "ui/src/pages/chat/components/chat-composer-plus-menu-content.tsx":
@@ -335,10 +333,15 @@ export function controlUiStableChunkName(id: string): string | undefined {
       return undefined;
     case "ui/src/pages/chat/components/chat-outputs.tsx":
       return "chat-outputs";
-    case "ui/src/pages/chat/components/chat-session-workspace-panel.ts":
-    case "ui/src/pages/chat/components/chat-session-workspace-reader.ts":
-      // Reader actions and catalog controls belong to the opened Files surface.
-      return "chat-files-workspace";
+    case "ui/src/pages/chat/components/chat-attachment-file.tsx":
+    case "ui/src/pages/chat/components/chat-attachment-preview-chip.tsx":
+    case "ui/src/pages/chat/components/chat-attachment-preview-strip.tsx":
+    case "ui/src/pages/chat/components/chat-comment-preview.tsx":
+    case "ui/src/pages/chat/components/chat-composer-pasted-text.tsx":
+    case "ui/src/pages/chat/components/chat-pasted-text.tsx":
+    case "ui/src/pages/chat/components/chat-selection-annotation-rows.tsx":
+      // Keep comment and pasted-text chips with their composer and saved-annotation rows.
+      return "chat-attachment-previews";
     case "ui/src/pages/chat/components/chat-details-people-list.tsx":
       return "chat-details-people-list";
     // Defer noble initialization inside this chunk without another cold-boot request.
